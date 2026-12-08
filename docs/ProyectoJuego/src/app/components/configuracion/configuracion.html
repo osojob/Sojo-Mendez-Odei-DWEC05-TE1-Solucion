@@ -1,0 +1,28 @@
+<form>
+    <h1>Rellena los campos</h1>
+
+    <h4>Introduce tu nombre y apellido</h4>
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required [(ngModel)]="nombre" (ngModelChange)="validarDatos()">
+    <span *ngIf="!nombreValido">El nombre no puede estar vacío</span>
+    <span *ngIf="nombreValido">✅</span>
+
+    <label for="apellido">Apellido:</label>
+    <input type="text" id="apellido" name="apellido" required [(ngModel)]="apellido" (ngModelChange)="validarDatos()">
+    <span *ngIf="!apellidoValido">El apellido no puede estar vacío</span>
+    <span *ngIf="apellidoValido">✅</span>
+    
+    <h4>Introduce el rango máximo de numeros</h4>
+    <label for="rangoMax">Rango max:</label>
+    <input type="number" for="rangoMax" name="rangoMax" [(ngModel)]="rangoMax" (ngModelChange)="validarDatos()">
+    <span *ngIf="!rangoValido">El número introducido es menor que el rango mínimo (mayor o igual a 4)</span>
+    <span *ngIf="rangoValido">✅</span>
+
+    <h4>Introduce el número de intentos para adivinar el número:</h4>
+    <label for="numIntentos">Intentos:</label>
+    <input type="number" for="numIntentos" name="numIntentos" [(ngModel)]="numIntentos" (ngModelChange)="validarDatos()">
+    <span *ngIf="!intentosValido">El número introducido es menor que el numero mínimo (mayor que 0)</span>
+    <span *ngIf="intentosValido">✅</span>
+
+    <button type="button" (click)="recogerDatos()" [disabled]="!formularioValido">Recoger Datos</button>
+</form>
