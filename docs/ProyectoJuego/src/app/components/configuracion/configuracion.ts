@@ -81,7 +81,7 @@ export class Configuracion {
 
     // Asignamos ese número aleatorio, dependiendo de el rango introducido
     this.numeroAleatorio = Math.floor(Math.random() * this.rangoMax);
-
+    
     // Cambiamos la vista al juego
     this.juegoIniciado = true;
   }
