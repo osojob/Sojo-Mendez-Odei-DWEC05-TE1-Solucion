@@ -1,28 +1,71 @@
-<form>
-    <h1>Rellena los campos</h1>
+<div class="contenedor-principal">
+    <h1>Juego de Números Aleatorios</h1>
+    <form *ngIf="!juegoIniciado">
+        <div>
 
-    <h4>Introduce tu nombre y apellido</h4>
-    <label for="nombre">Nombre:</label>
-    <input type="text" id="nombre" name="nombre" required [(ngModel)]="nombre" (ngModelChange)="validarDatos()">
-    <span *ngIf="!nombreValido">El nombre no puede estar vacío</span>
-    <span *ngIf="nombreValido">✅</span>
+            <h4>Introduce tu nombre y apellido</h4>
+            <div class="fondo-campo">
+                <div class="linea-campo">
+                    <label for="nombre">Nombre:</label>
+                    <span *ngIf="!nombreValido" class="error">El nombre no puede estar vacío y solo puede contener letras</span>
+                    <span *ngIf="nombreValido"> ✅</span>
+                </div>
+                <input type="text" id="nombre" name="nombre" [(ngModel)]="nombre" (ngModelChange)="validarDatos()">
+                
+                <div class="linea-campo">
+                    <label for="apellido">Apellido:</label>
+                    <span *ngIf="!apellidoValido" class="error">El apellido no puede estar vacío y solo puede contener letras</span>
+                    <span *ngIf="apellidoValido" class=""> ✅</span>
+                </div>
+                <input type="text" id="apellido" name="apellido" [(ngModel)]="apellido" (ngModelChange)="validarDatos()">
+            </div>
 
-    <label for="apellido">Apellido:</label>
-    <input type="text" id="apellido" name="apellido" required [(ngModel)]="apellido" (ngModelChange)="validarDatos()">
-    <span *ngIf="!apellidoValido">El apellido no puede estar vacío</span>
-    <span *ngIf="apellidoValido">✅</span>
-    
-    <h4>Introduce el rango máximo de numeros</h4>
-    <label for="rangoMax">Rango max:</label>
-    <input type="number" for="rangoMax" name="rangoMax" [(ngModel)]="rangoMax" (ngModelChange)="validarDatos()">
-    <span *ngIf="!rangoValido">El número introducido es menor que el rango mínimo (mayor o igual a 4)</span>
-    <span *ngIf="rangoValido">✅</span>
+            <h4>Introduce el rango máximo de numeros</h4>
+            <div class="fondo-campo">
+                <div class="linea-campo">
+                    <label for="rangoMax">Rango máximo:</label>
+                    <span *ngIf="!rangoValido" class="error">El rango de números tiene que ser mayor o igual a 4</span>
+                    <span *ngIf="rangoValido" class=""> ✅</span>
+                </div>
+                <input type="number" for="rangoMax" name="rangoMax" [(ngModel)]="rangoMax" (ngModelChange)="validarDatos()">
+            </div>
 
-    <h4>Introduce el número de intentos para adivinar el número:</h4>
-    <label for="numIntentos">Intentos:</label>
-    <input type="number" for="numIntentos" name="numIntentos" [(ngModel)]="numIntentos" (ngModelChange)="validarDatos()">
-    <span *ngIf="!intentosValido">El número introducido es menor que el numero mínimo (mayor que 0)</span>
-    <span *ngIf="intentosValido">✅</span>
+            <h4>Introduce el número de intentos para adivinar el número</h4>
+            <div class="fondo-campo">
+                <div class="linea-campo">
+                    <label for="numIntentos">Intentos:</label>
+                    <span *ngIf="!intentosValido" class="error">El número de intentos tiene que ser mayor que 0</span>
+                    <span *ngIf="intentosValido" class=""> ✅</span>
+                </div>
+                <input type="number" for="numIntentos" name="numIntentos" [(ngModel)]="numIntentos" (ngModelChange)="validarDatos()">
+            </div>
+        </div>
+        <button type="button" (click)="recogerDatos()" [disabled]="!formularioValido">Recoger Datos</button>
+    </form>
 
-    <button type="button" (click)="recogerDatos()" [disabled]="!formularioValido">Recoger Datos</button>
-</form>
+    <div *ngIf="juegoIniciado">
+        <h3>Ongi Etorri {{ configuracion.nombre }} {{ configuracion.apellido }}, te quedan {{ intentosRestantes }} intentos.</h3>
+
+        <div *ngIf="!mensajeJuego.includes('¡Has Ganado!') && !mensajeJuego.includes('¡Has perdido!')">
+            <div class="fondo-campo">
+                <label for="numero">Introduce un número:</label>
+                <input type="number" id="numeroJugado" [(ngModel)]="numeroJugado">
+            </div>
+
+            <button (click)="comprobarNumero()" [disabled]="mensajeJuego.includes('Has Ganado') || mensajeJuego.includes('Has perdido')">Enviar</button>
+        </div>
+
+        <p [ngClass]="{
+            'texto-frio texto': mensajeJuego === 'Frío ❄️',
+            'texto-templado texto': mensajeJuego === 'Templado 🌡️',
+            'texto-caliente texto': mensajeJuego === 'Caliente 🔥',
+            'texto-pasado texto': mensajeJuego === 'Te pasaste 🏃‍♂️',
+            'texto-ganado texto': mensajeJuego.includes('¡Has Ganado! 🎉'),
+            'texto-perdido texto': mensajeJuego.includes('¡Has perdido! 👎')
+        }">
+            {{ mensajeJuego }}
+        </p>
+
+        <button *ngIf="mensajeJuego.includes('¡Has Ganado!') || mensajeJuego.includes('Has perdido')" (click)="volverAJugar()">Volver a jugar</button>
+    </div>
+</div>

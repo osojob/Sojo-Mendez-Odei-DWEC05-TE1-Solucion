@@ -3,8 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Configuracion } from './components/configuracion/configuracion';
-import { FormsModule } from '@angular/forms'; 
-
+import { FormsModule } from '@angular/forms';
 @NgModule({
   declarations: [App, Configuracion],
   imports: [BrowserModule, AppRoutingModule, FormsModule],

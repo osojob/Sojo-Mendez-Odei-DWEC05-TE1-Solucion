@@ -1,0 +1,128 @@
+/* Contenedores */
+.contenedor-principal {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: rgb(222, 219, 214);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+/* Elementos enerales */
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+input:focus {
+    border-color: #85c701;
+    box-shadow: 0 0 5px rgba(136, 255, 0, 0.5);
+}
+
+button {
+    display: block;
+    width: auto;
+    padding: 10px;
+    font-weight: 600;
+    margin: 20px auto;
+    background-color: rgb(52, 133, 12);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:not(:disabled):hover {
+    background-color: rgb(56, 72, 9);
+    color: rgb(152, 227, 143);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+h1 {
+    text-align: center;
+    font-family: "Galindo", sans-serif;
+    padding-bottom: 10px;
+    color: rgb(73, 82, 6);
+}
+
+h4 {
+    text-align: center;
+    font-weight: 500;
+    font-family: "Galindo", sans-serif;
+    color: rgb(109, 123, 9);
+    font-size: 1.2rem;
+}
+
+h3 {
+    text-align: center;
+    font-weight: 500;
+    color: rgb(109, 123, 9);
+    font-size: 1.3rem;
+}
+
+h3, p, span, label, input, button {
+    font-family: "SUSE", sans-serif;
+}
+
+label {
+    font-weight: 800;
+    font-size: 0.95rem;
+    margin-left: 5px;
+    color: rgb(80, 83, 7);
+}
+
+span {
+    margin-right: 5px;
+}
+
+/* Clases */
+.linea-campo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.fondo-campo {
+    background-color: #f4f5f0;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+.error {
+    color: rgba(191, 14, 14, 0.792);
+    font-size: 0.80rem;
+    font-weight: 450;
+}
+
+.texto {
+    padding: 10px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 10px auto;
+    background-color: #f4f5f0;
+    max-width: fit-content;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+.texto-frio { color: #007bff; }
+.texto-templado { color: #ffc107; }
+.texto-caliente { color: #fd7e14; }
+.texto-pasado { color: #dc3545; }
+.texto-ganado { color: #28a745; font-weight: bold;}
+.texto-perdido { color: #dc3545; font-weight: bold; }
